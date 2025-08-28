@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Tracker PoC</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Review Tracker Dashboard</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Reviews</h3>
+                <div class="stat-number" id="totalReviews">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Average Rating</h3>
+                <div class="stat-number" id="averageRating">0.0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Recent Reviews (30d)</h3>
+                <div class="stat-number" id="recentReviews">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Apps Tracked</h3>
+                <div class="stat-number" id="totalApps">0</div>
+            </div>
+        </div>
+
+        <div class="app-selector-section">
+            <h2>Filters</h2>
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>App:</label>
+                    <select id="appSelector">
+                        <option value="">All Apps</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Date Range:</label>
+                    <div class="date-range">
+                        <input type="date" id="dateFromFilter" placeholder="From Date">
+                        <input type="date" id="dateToFilter" placeholder="To Date">
+                        <button onclick="applyDateFilter()" class="apply-btn">Apply</button>
+                        <button onclick="clearDateFilter()" class="clear-btn">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sections">
+            <div class="section">
+                <h2>File Upload</h2>
+                <div class="upload-area">
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
+                    <button onclick="uploadFile()" id="uploadBtn">Upload Reviews</button>
+                    <div id="uploadStatus"></div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>AppFollow AI Summary</h2>
+                <div class="appfollow-form">
+                    <div class="date-inputs">
+                        <input type="date" id="fromDate" placeholder="From Date">
+                        <input type="date" id="toDate" placeholder="To Date">
+                        <button onclick="fetchAppFollowData()">Fetch AI Summary</button>
+                    </div>
+                    <div id="appfollowStatus"></div>
+                    <small>Default app: Maybank2u (Malaysia, App Store). Price: 10 credits per request.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>Rating Distribution</h3>
+                <canvas id="ratingChart" width="400" height="200"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Semantic Categories</h3>
+                <canvas id="categoriesChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>AI Labels Distribution</h3>
+                <canvas id="labelsChart" width="400" height="200"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Device/OS Breakdown</h3>
+                <canvas id="deviceChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-toggle" onclick="toggleSection('summariesSection')">
+                <span class="toggle-icon">▼</span> AppFollow Summary
+            </h2>
+            <div id="summariesSection" class="collapsible-content">
+                <div id="summariesList"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-toggle" onclick="toggleSection('reviewsSection')">
+                <span class="toggle-icon">▼</span> Reviews
+            </h2>
+            <div id="reviewsSection" class="collapsible-content">
+            <div class="filters">
+                <div class="filter-row">
+                    <select id="ratingFilter">
+                        <option value="">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                    <select id="versionFilter">
+                        <option value="">All Versions</option>
+                    </select>
+                    <select id="platformFilter">
+                        <option value="">All Platforms</option>
+                        <option value="iOS">iOS</option>
+                        <option value="Android">Android</option>
+                    </select>
+                    <select id="countryFilter">
+                        <option value="">All Countries</option>
+                    </select>
+                </div>
+                <div class="filter-row">
+                    <select id="semanticTagsFilter">
+                        <option value="">All Semantic Tags</option>
+                    </select>
+                    <select id="semanticCategoriesFilter">
+                        <option value="">All Semantic Categories</option>
+                    </select>
+                    <select id="semanticSentimentFilter">
+                        <option value="">All Sentiments</option>
+                    </select>
+                    <input type="text" id="searchFilter" placeholder="Search reviews...">
+                </div>
+            </div>
+            <div id="reviewsList"></div>
+            <div id="reviewsPagination" class="pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
